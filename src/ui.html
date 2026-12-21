@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:"><title>Orbit</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--a:#9ef5d6;--line:#282b31;--sub:#989fa9;--ink:#f2f4f7;--panel:#131519}
+body{margin:0;background:#0e1013;color:var(--ink);font:14px 'Segoe UI Variable',Segoe UI,sans-serif;user-select:none;display:grid;grid-template-rows:66px 1fr 40px;height:100vh;overflow:hidden}
+header,footer,.row,button,.brand,nav,.device,.tools,.chip,.field{display:flex;align-items:center;gap:10px}
+header,footer{padding:0 22px;background:#101215}header{border-bottom:1px solid var(--line);padding-right:10px}footer{border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.brand{font-size:19px;font-weight:700;letter-spacing:3px;margin-right:16px}.brand svg{color:var(--a);width:32px;height:32px}
+.sep{width:1px;height:20px;background:#303339;margin:0 9px}.grow{flex:1;min-width:0}.between{justify-content:space-between}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #32363d;background:#1c1f24;border-radius:8px;outline:none;min-width:0}
+button,select{cursor:pointer;height:36px;padding:0 13px}button{justify-content:center;white-space:nowrap;transition:background .15s,color .15s}
+button:hover,select:hover{background:#292c32;color:white}button:active{transform:translateY(1px)}button:disabled{opacity:.42;pointer-events:none}
+:focus-visible,input:focus,textarea:focus{border-color:var(--a);outline:1px solid #9ef5d644}
+svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.ghost,.icon,nav button{background:transparent;border-color:transparent;color:#aab1bb}.icon{width:32px;height:32px;padding:0}.icon svg{width:16px}.danger:hover,#exit:hover{color:#ffbcb9;background:#50272c}
+.primary{background:var(--a);color:#0a2520;border:0;font-weight:600}.primary:hover{color:#0c211f;background:#c1ffe9}
+main{display:grid;grid-template-columns:clamp(210px,19vw,268px) 1fr clamp(310px,28vw,390px);min-height:0}
+aside,section{background:var(--panel);display:flex;flex-direction:column;min-height:0;min-width:0}
+aside{border-right:1px solid var(--line);padding:24px 14px 14px;overflow:auto}section{border-left:1px solid var(--line);padding:26px 22px 18px}
+small,.mono,.chip{font:11px Consolas,monospace;letter-spacing:1.35px;color:var(--sub);text-transform:uppercase}
+small{display:block;font-weight:600}aside small{margin:0 10px 12px}nav{flex-direction:column;gap:5px;margin:0 0 25px}
+nav button{width:100%;height:62px;padding:0 11px;text-align:left;gap:13px;justify-content:start;color:#e3e5e9}
+nav b,nav span{display:block;font-weight:500}nav span{font-size:12px;color:var(--sub);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:3px}
+nav button>i{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid #33373e;color:#b5bcc6;background:#1a1d21;flex-shrink:0}
+nav .selected{background:#1b2e2b;color:var(--a);border-color:#315149}nav .selected i{background:#26433b;color:var(--a);border-color:#41615b}
+nav button.flash{background:#346558}.device{padding:12px 9px;border-top:1px solid var(--line);padding-top:18px}
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,#1b2025,transparent 68%),#0e1013}
+#stage:before{content:'';position:absolute;inset:0;background:radial-gradient(#879aac27 .9px,transparent 1.15px) center/21px 21px;mask-image:linear-gradient(transparent,black 21%,black 79%,transparent)}
+canvas{position:absolute;width:100%;height:100%;cursor:grab}canvas:active{cursor:grabbing}
+.stageTop{position:absolute;top:24px;left:25px;right:25px;pointer-events:none}.stageTop button{pointer-events:auto}
+h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.8px;font-weight:600}h2{font-size:19px;font-weight:600;letter-spacing:-.4px}p,.muted{color:var(--sub);font-size:13px;line-height:1.55}
+.stageBottom{position:absolute;bottom:30px;left:0;right:0;text-align:center;pointer-events:none}.tools{pointer-events:auto;width:max-content;margin:0 auto 13px;border:1px solid #31343b;background:#181b20;border-radius:10px;padding:3px;gap:2px}.tools .sep{margin:0 4px}.tools button{font-size:12px}
+#status:before,#live:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:8px;vertical-align:2px}
+.accent,#status.ok,#live.ok{color:var(--a)}#status,#live{font-size:12px;color:#edba82}
+#steps{margin:14px -6px 12px;padding:0 6px;overflow:auto;min-height:0}*{scrollbar-width:thin;scrollbar-color:#373b44 transparent}
+.step{padding:14px;background:#191c21;border:1px solid #30343a;border-radius:11px;margin-bottom:10px}
+.step select{border:0;background:#191c21;font-weight:600;padding:0;width:100%;height:29px}
+.step .icon{width:23px;height:27px}.step .row{gap:7px}.step .icon svg{width:14px}
+input,textarea,.field select{background:#101216;width:100%;padding:10px 11px;user-select:text;font-size:13px;resize:vertical}
+.field{margin-top:13px;gap:5px}.field select{height:40px}.field input,.field textarea{font-family:Consolas,monospace}.recording{color:var(--a);border-color:#5ca994}
+.hint{font-size:12px;line-height:1.55;color:var(--sub);margin-top:10px}
+#add{width:100%;border:1px dashed #3b4149;background:transparent;color:#c3c9d2;min-height:40px}#add:hover{background:#21242a}
+.chip{background:#23272d;border:1px solid #34383f;border-radius:5px;padding:4px 7px;letter-spacing:.5px}
+dialog{background:#171a1f;color:inherit;border:1px solid #363b43;border-radius:15px;width:440px;padding:25px;box-shadow:0 32px 90px #0008}dialog::backdrop{background:#050609aa;backdrop-filter:blur(5px)}
+dialog p{margin:12px 0}dialog button{margin-top:8px}dialog .row{gap:8px}hr{border:none;border-top:1px solid var(--line);margin:20px 0}
+#toast{position:absolute;bottom:55px;left:50%;transform:translateX(-50%);background:#263933;color:var(--a);padding:12px 18px;border-radius:9px;box-shadow:0 4px 20px #0004;z-index:5;pointer-events:none}
+#toast.err{color:#ffc5c0;background:#4a292a}#profile{max-width:180px;min-width:128px}
+#steps:empty:after{content:'Add a step to assign this input.';color:var(--sub);display:block;padding:18px 0}
+@media(max-height:680px){nav button{height:50px}nav{margin-bottom:10px}.device{padding:9px}aside{padding-top:17px}body{grid-template-rows:56px 1fr 35px}.stageBottom{bottom:14px}}
+@media(max-width:1060px){section{padding:21px 14px}.stageTop{left:16px;right:16px}header{gap:6px;padding-left:14px}.brand{margin:0}}
+[hidden]{display:none!important}
+#bindings{min-height:0;display:flex;flex-direction:column;flex:1}
+#lighting{min-height:0;overflow:auto;flex:1;padding-right:4px}
+#lighting small{margin:18px 0 9px}
+#lighting .row{gap:7px}
+#lighting button{font-size:12px;padding:0 9px}
+#lighting .key{flex:1;background:#191c21;gap:7px}
+#lighting .key:before{content:'';border-radius:50%;width:8px;height:8px;background:var(--tint);box-shadow:0 0 10px var(--tint)}
+#lighting .picked{border-color:var(--tint);background:color-mix(in srgb,var(--tint) 9%,#191c21)}
+#wheel{position:relative;width:min(60%,178px);aspect-ratio:1;cursor:crosshair;touch-action:none;flex:none;border-radius:50%;box-shadow:0 0 0 4px #0f1115}
+#wheel:before{content:'';position:absolute;inset:0;border-radius:100%;background:radial-gradient(circle closest-side,white 0%,transparent 100%),conic-gradient(red,yellow,lime,cyan,blue,magenta,red);filter:brightness(var(--value,1))}
+#ledDot{position:absolute;width:15px;height:15px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1.5px #111,0 1px 5px #000b;pointer-events:none}
+#lighting .channels{display:grid;grid-template-columns:16px 1fr;align-items:center;gap:7px;margin-left:8px}
+.channels input{padding:7px 4px;text-align:center;border-radius:6px;font:13px Consolas}
+.channels input:last-child{grid-column:span 2}
+#brightness{appearance:none;padding:0;border:1px solid #444;height:12px;margin:17px 0 11px;cursor:pointer}
+#brightness::-webkit-slider-thumb{appearance:none;background:#191b20;border:2px solid #fff;width:16px;height:16px;border-radius:50%}
+#swatches{justify-content:space-between;margin:6px 0 14px}
+#lighting button.swatch{width:20px;height:20px;border-radius:50%;padding:0;border-color:#fff2}
+.swatch:hover{outline:2px solid white;outline-offset:2px}
+#lighting hr{margin:15px 0}
+#lighting p{margin:9px 0 12px;font-size:12px}
+#ledShortcut{height:28px;padding:5px 8px;gap:6px;font-size:12px}
+#ledShortcut:before{content:'';width:8px;height:8px;background:var(--tint);border-radius:50%;box-shadow:0 0 8px var(--tint)}
+.field input[readonly]{cursor:pointer;caret-color:transparent;font-family:'Segoe UI',sans-serif;font-weight:600;user-select:none;letter-spacing:.3px}
+.field input.recording{background:#122822;color:#acffe1}
+#offline{display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 40%,#182325,#0d1013 65%);gap:14px;text-align:center;grid-row:2}
+#offline>svg{width:100px;height:100px;stroke-width:1.55;color:var(--a);margin-bottom:10px;filter:drop-shadow(0 0 20px #73ffcd33)}
+#offline h1{font-size:28px}
+#offline p{font-size:14px;max-width:430px}
+#offline button{margin-top:12px}
+body.away main,body.away header>select,body.away header>.muted,body.away header>.sep:first-of-type,body.away #pause,body.away #manage,body.away #last,body.away footer>.sep:first-of-type{display:none}
+body.away #live{color:#a7afbc}
+body:not(.away) #offline{display:none}
+@media(max-height:700px){#wheel{width:143px}#lighting small{margin-top:10px}}
+/*STYLE*/
+</style><!-- FONT_LICENSE --></head>
+<body class="away">
+<header id="bar"><div class="brand"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="3" fill="currentColor"/><ellipse cx="16" cy="16" rx="17" ry="5" transform="rotate(-38 16 16)"/></svg>ORBIT</div><div class="sep"></div>
+<span class="muted">Profile</span><select id="profile" aria-label="Profile"></select><button class="icon" id="manage" title="Manage profiles" data-i="dots"></button><div class="grow" style="height:100%"></div>
+<button class="ghost" id="lang" title="English / Français">EN</button><button id="prefs" class="icon" title="Settings" data-i="gear"></button><span id="status">Checking USB</span><div class="sep"></div><button id="pause" class="ghost" data-i="pause">Pause</button>
+<div class="sep"></div><div class="row" style="gap:2px"><button class="icon" id="min" title="Minimize" data-i="minus"></button><button class="icon" id="max" title="Maximize or restore" data-i="max"></button><button class="icon" id="exit" title="Quit Orbit" data-i="x"></button></div></header>
+
+<div id="offline">
+<svg viewBox="0 0 96 96"><path d="M37 24V10q0-3 3-3h16q3 0 3 3v14M31 24h34v20q0 8-8 8H39q-8 0-8-8Z M44 52v9h8v-9M48 61v13q0 13 13 13h12M43 14v4m5-4v4m5-4v4"/><path opacity=".5" d="M38 31h20"/></svg>
+<small>Mini 03 &nbsp; / &nbsp; USB-C</small>
+<h1 id="plugTitle">Looking for your macropad…</h1><p id="plugHint">Orbit will open your profile automatically.</p>
+<button id="retry" data-i="reset">Check again</button></div><main><aside><small>Mechanical keys</small><nav id="keys"></nav><small>Rotary dial</small><nav id="dial"></nav><div class="grow"></div>
+<div class="device"><button class="ghost grow" id="settings" data-i="settings" style="justify-content:start;padding:0">Device setup</button><button class="icon" id="light" title="Hardware lighting" data-i="sun"></button></div></aside>
+<div id="stage"><canvas id="model"></canvas><div class="row between stageTop"><div><h2>Mini 03</h2><p>3 keys &nbsp; / &nbsp; 1 dial</p></div><button id="check" data-i="pulse">Input check</button></div>
+<div class="stageBottom"><div class="tools"><button id="minus" class="icon" title="Zoom out" data-i="minus"></button><span id="zoom" class="mono">100%</span><button id="plus" class="icon" title="Zoom in" data-i="plus"></button><div class="sep"></div><button id="top" class="ghost" data-i="top">Top</button><button id="reset" title="Reset view" class="icon" data-i="reset"></button></div>
+<p id="guide">Drag to rotate &nbsp; · &nbsp; Click a control to edit</p></div></div>
+<section><div id="bindings"><div class="row between"><small>Binding editor</small><span class="chip" id="trigger"></span></div>
+<div class="row between" style="margin:9px 0 23px"><h1 id="current"></h1><button id="ledShortcut" class="ghost" title="Preview lighting">Lighting</button></div><div class="row between"><b style="font-weight:500">Action sequence</b><span id="num" class="muted"></span></div>
+<div id="steps"></div><button id="add" data-i="plus">Add step</button><div class="grow"></div></div><div id="lighting" hidden>
+<div class="row between"><h2>Lighting</h2><button class="ghost" id="back" data-i="left">Bindings</button></div>
+<small>Preview colors</small>
+<div class="row"><button id="keyColor0" class="key">Key 1</button><button id="keyColor1" class="key">Key 2</button><button id="keyColor2" class="key">Key 3</button></div>
+<div class="row" style="margin-top:17px">
+<div id="wheel" tabindex="0" role="group" aria-label="Hue and saturation. Use arrow keys to adjust."><i id="ledDot"></i></div>
+<div class="channels mono grow"><label for="red">R</label><input id="red" maxlength="3"><label for="green">G</label><input id="green" maxlength="3"><label for="blue">B</label><input id="blue" maxlength="3"><input id="hex" maxlength="7" aria-label="Hex color"></div></div>
+<input type="range" min="0" max="255" id="brightness" aria-label="Brightness"><div class="row" id="swatches"></div>
+<p>These colors appear on the 3D preview and save with your profile.</p>
+<hr><small>Physical LEDs</small>
+<div class="row"><button class="grow" id="mode0">Off</button><button class="grow" id="mode1">Mode 1</button><button class="grow" id="mode2">Mode 2</button></div>
+<div class="row between" style="margin-top:10px"><span class="muted">LED format</span><select id="format"><option value="0">Standard · A1</option><option value="1">Alternate · FE</option></select></div>
+<p>Modes vary by firmware. If one LED stays on, try the other format. RGB is preview only.</p>
+<button id="ledTest" data-i="pulse">Input check</button></div>
+
+<div style="padding-top:15px"><div class="row between" style="margin-bottom:12px"><span id="state" class="muted"></span><button class="ghost" id="undo" style="height:28px">Revert</button></div>
+<div class="row"><button id="test" data-i="play">Test</button><button class="primary grow" id="save" data-i="save">Save profile</button></div></div></section></main>
+<footer><span id="live" class="ok">Running</span><div class="sep"></div><span id="last">Waiting for pad input</span><div class="grow"></div><span class="mono">USB &nbsp; 1189 · 8890</span><div class="sep"></div><span>Orbit &nbsp; 0.3</span></footer>
+<dialog id="modal"></dialog><div id="toast" hidden></div>
+<script>/*MODEL*/
+/*UI*/</script></body></html>

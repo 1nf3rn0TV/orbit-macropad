@@ -1,0 +1,187 @@
+{
+  "active": 0,
+  "order": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "profiles": [
+    {
+      "name": "Desktop",
+      "bindings": [
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+C"
+          }
+        ],
+        [
+          {
+            "kind": "snip",
+            "value": ""
+          }
+        ],
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+V"
+          }
+        ],
+        [
+          {
+            "kind": "media",
+            "value": "Volume down"
+          }
+        ],
+        [
+          {
+            "kind": "media",
+            "value": "Mute"
+          }
+        ],
+        [
+          {
+            "kind": "media",
+            "value": "Volume up"
+          }
+        ]
+      ],
+      "colors": [
+        [
+          108,
+          255,
+          207
+        ],
+        [
+          110,
+          183,
+          255
+        ],
+        [
+          198,
+          148,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "Media",
+      "bindings": [
+        [
+          {
+            "kind": "media",
+            "value": "Previous track"
+          }
+        ],
+        [
+          {
+            "kind": "media",
+            "value": "Play / pause"
+          }
+        ],
+        [
+          {
+            "kind": "media",
+            "value": "Next track"
+          }
+        ],
+        [
+          {
+            "kind": "media",
+            "value": "Volume down"
+          }
+        ],
+        [
+          {
+            "kind": "profile",
+            "value": ""
+          }
+        ],
+        [
+          {
+            "kind": "media",
+            "value": "Volume up"
+          }
+        ]
+      ],
+      "colors": [
+        [
+          108,
+          255,
+          207
+        ],
+        [
+          110,
+          183,
+          255
+        ],
+        [
+          198,
+          148,
+          255
+        ]
+      ]
+    },
+    {
+      "name": "Editing",
+      "bindings": [
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+Z"
+          }
+        ],
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+S"
+          }
+        ],
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+Y"
+          }
+        ],
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+Minus"
+          }
+        ],
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+0"
+          }
+        ],
+        [
+          {
+            "kind": "hotkey",
+            "value": "Ctrl+Plus"
+          }
+        ]
+      ],
+      "colors": [
+        [
+          108,
+          255,
+          207
+        ],
+        [
+          110,
+          183,
+          255
+        ],
+        [
+          198,
+          148,
+          255
+        ]
+      ]
+    }
+  ]
+}
